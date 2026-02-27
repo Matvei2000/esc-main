@@ -1,5 +1,7 @@
+/* ===== Tailwind ===== */
 @import "tailwindcss";
 
+/* ===== ТЕМА ===== */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -15,12 +17,139 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #ffffff;
   }
 }
+
+/* ===== БАЗА ===== */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================================= */
+/* ==================== ГАЛЕРЕЯ ИЗ ЦЕНТРА =================== */
+/* ========================================================= */
+
+.depth-section {
+  position: relative;
+  height: 90vh;
+  overflow: hidden;
+  background: #d5d5d5;
+  color: #fff;
+}
+
+.depth-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+}
+
+/* Точка рождения фоток (центр экрана) */
+.depth-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* БЛОК, который летает (перемещается по сторонам) */
+.depth-card-motion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation-name: depth-explode-motion;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: auto;
+}
+
+/* Анимация разведения фоток по окружности */
+@keyframes depth-explode-motion {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0), var(--dy, 0));
+    opacity: 0;
+  }
+}
+
+/* Внутри — сама картинка, которая слегка увеличивается на ховере */
+.depth-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+  
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+
+.depth-card-inner:hover {
+  transform: scale(1.05) translateZ(40px);
+  
+}
+
+.depth-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========================= */
+/*     ПЛАШКА С ПОДПИСЬЮ     */
+/* ========================= */
+
+.depth-card-label {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translate(12px, -50%);
+  background: #ffffff;
+  color: #111111;
+  padding: 10px 14px;
+  border-radius: 12px;
+  width: 180px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+
+  /* вот это добавляем!! */
+  z-index: 9999;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Показываем плашку при ховере */
+.depth-card-motion:hover .depth-card-label {
+  opacity: 1;
+}
+
+.depth-card-label-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.depth-card-label-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.8;
 }
